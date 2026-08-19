@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Ad System</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AESTHETIC AMBIENT BACKGROUND -->
+    <div class="ambient-background">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- SECURE LOGIN OVERLAY -->
+    <div id="login-screen" class="login-overlay">
+        <div class="split-login-card">
+            <div class="login-info-side">
+                <div class="brand-badge"><i class="fa-solid fa-brain"></i><span>Edge Vision AI</span></div>
+                <div class="info-content">
+                    <h2>AI Smart<br><span class="gradient-text">Ad System</span></h2>
+                    <p class="info-tagline">Real-time audience analytics powered by computer vision and automated advertisement targeting.</p>
+                    <div class="feature-checklist">
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-check"></i></div><span>Real-Time AI Audience Demographics</span></div>
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-check"></i></div><span>Smart Dynamic Media & Video Targeting</span></div>
+                        <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-check"></i></div><span>Live Telemetry & Historical Analytics</span></div>
+                    </div>
+                </div>
+                <div class="author-tag"><i class="fa-solid fa-code"></i> Developed & Engineered by <b>Rajat Karmakar</b></div>
+            </div>
+            <div class="login-form-side">
+                <div class="form-header">
+                    <span class="secure-tag"><i class="fa-solid fa-shield-halved"></i> SECURE ACCESS</span>
+                    <h3>Welcome Back</h3>
+                    <p>Enter your credentials to access the operational layer</p>
+                </div>
+                <div class="input-group">
+                    <label><i class="fa-solid fa-user-astronaut"></i> Username / Operator ID</label>
+                    <div class="input-wrapper"><input type="text" id="username" placeholder="Enter Operator ID" autocomplete="off"></div>
+                </div>
+                <div class="input-group">
+                    <label><i class="fa-solid fa-key"></i> Security Passcode</label>
+                    <div class="input-wrapper"><input type="password" id="password" placeholder="••••••••••••"></div>
+                </div>
+                <button id="login-btn" class="login-action-btn" disabled><i class="fa-solid fa-spinner fa-spin"></i> INITIALIZING NEURAL NET...</button>
+                <div class="login-subtext"><i class="fa-solid fa-circle-info"></i> <b>Demo Mode:</b> Any non-empty credentials can authenticate access.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WELCOME BRIEFING (TYPEWRITER) -->
+    <div id="welcome-modal" class="welcome-modal-overlay">
+        <div class="briefing-card">
+            <div class="briefing-header">
+                <div class="hud-scanner-badge"><span class="pulse-dot"></span> SYSTEM DEPLOYMENT BRIEFING</div>
+                <h2 id="briefing-title">AI SMART AD SYSTEM INITIALIZED</h2>
+            </div>
+            <div class="briefing-body">
+                <div class="project-spec-box">
+                    <h4><i class="fa-solid fa-microchip"></i> System Core Description</h4>
+                    <p id="typewriter-desc"></p>
+                </div>
+                <div class="credit-banner">
+                    <div class="avatar-icon"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="credit-text"><small>PROJECT DESIGNER & DEVELOPER</small><h3>Rajat Karmakar</h3></div>
+                </div>
+            </div>
+            <div class="briefing-footer">
+                <button id="launch-dash-btn" class="launch-btn"><span>EXIT BRIEFING & INITIALIZE UI</span><i class="fa-solid fa-right-to-bracket"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <header class="dash-element header-glass">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-eye"></i></div>
+            <div><h1>AI SMART AD SYSTEM</h1><div class="sub-logo">SMART COMPUTER VISION SUBSYSTEM</div></div>
+        </div>
+        <div class="header-center"><div class="system-clock" id="system-clock"><i class="fa-regular fa-clock"></i> 00:00:00</div></div>
+        <div class="header-controls">
+            <div class="lamp-container" id="lamp-toggle" title="Toggle Dark/Light Mode">
+                <div class="table-lamp">
+                    <div class="lamp-head"><div class="lamp-shade"></div><div class="lamp-bulb"></div><div class="lamp-light-cone"></div></div>
+                    <div class="lamp-arm"></div><div class="lamp-base"></div><div class="lamp-cord"><div class="pull-chain"></div></div>
+                </div>
+                <span class="lamp-label">MODE</span>
+            </div>
+            <button id="fullscreen-btn" class="action-btn" title="Enter Fullscreen"><i class="fa-solid fa-expand"></i></button>
+            <div class="live-indicator" id="status-indicator"><div class="dot"></div><span id="status-text">SYSTEM STANDBY</span></div>
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+        <!-- LEFT COLUMN -->
+        <div class="left-col">
+            <div class="card dash-element p-0 video-card" style="margin-bottom: 20px;">
+                <div class="video-container" id="video-container">
+                    <video id="webcam" autoplay muted playsinline></video>
+                    <div class="scanner-line"></div><div class="scan-grid"></div>
+                    <div class="video-overlay-top">
+                        <span class="live-badge"><i class="fa-solid fa-satellite-dish"></i> Live Edge Vision Feed</span>
+                        <button id="switch-camera-btn" class="cam-switch-btn"><i class="fa-solid fa-camera-rotate"></i> Switch Camera (<span id="cam-mode-text">Front</span>)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom: 20px;">
+                <div class="card stat-card dash-element"><div class="stat-title">Total Detected</div><div class="stat-value" id="total-count">0</div></div>
+                <div class="card stat-card dash-element"><div class="stat-title"><i class="fa-solid fa-mars"></i> Men</div><div class="stat-value value-male" id="male-count">0</div></div>
+                <div class="card stat-card dash-element"><div class="stat-title"><i class="fa-solid fa-venus"></i> Women</div><div class="stat-value value-female" id="female-count">0</div></div>
+                <div class="card stat-card dash-element"><div class="stat-title"><i class="fa-solid fa-child"></i> Children</div><div class="stat-value value-child" id="child-count">0</div></div>
+                <div class="card stat-card dash-element"><div class="stat-title">Dominant Target</div><div class="stat-value value-demographic" id="majority-gender">Scanning...</div></div>
+            </div>
+
+            <!-- CARD 1: BIOMETRIC HISTORY -->
+            <div class="card dash-element history-box scrollable-card" style="margin-bottom: 20px;">
+                <div class="terminal-header"><h3><i class="fa-solid fa-list-ul"></i> Biometric Stream History</h3><span class="history-badge">Live Buffer</span></div>
+                <div class="table-container">
+                    <table class="history-table">
+                        <thead><tr><th>Timestamp</th><th><i class="fa-solid fa-users"></i> Total</th><th style="color: #3b82f6;">Men</th><th style="color: #ec4899;">Women</th><th style="color: #10b981;">Children</th></tr></thead>
+                        <tbody id="history-tbody"><tr class="empty-row"><td colspan="5">Awaiting initial biometric sequence...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CARD 2: DAY / NIGHT ANALYTICS -->
+            <div class="card dash-element" style="margin-bottom: 20px;">
+                <div style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                    <div style="font-weight: bold; font-size: 14px; color: #10b981; display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-cloud-sun"></i> DAY OR NIGHT ANALYTICS
+                    </div>
+                    <div style="display:flex; gap: 8px;">
+                        <button id="btn-day-view" style="background: #3b82f6; color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;"><i class="fa-solid fa-sun"></i> Day</button>
+                        <button id="btn-night-view" style="background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;"><i class="fa-solid fa-moon"></i> Night</button>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content: space-between; font-size: 13px; font-weight: bold; flex-wrap: wrap; gap: 8px; color: var(--text-main);">
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px;">Total: <span id="box2-total" style="color:white; font-size: 15px;">0</span></div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px;"><span style="color:#3b82f6;">Men:</span> <span id="box2-men">0 (0%)</span></div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px;"><span style="color:#ec4899;">Women:</span> <span id="box2-women">0 (0%)</span></div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px;"><span style="color:#10b981;">Children:</span> <span id="box2-children">0 (0%)</span></div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px;">Dominant: <span id="box2-dominant" style="color:#94a3b8;">None</span></div>
+                </div>
+            </div>
+
+            <!-- CARD 3: LIVE TRAFFIC TIMELINE GRAPH -->
+            <div class="card dash-element">
+                <div style="font-weight: bold; font-size: 14px; color: #3b82f6; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-chart-line"></i> LIVE TRAFFIC TIMELINE
+                </div>
+                <div style="position: relative; height: 160px; width: 100%;">
+                    <canvas id="trafficTimelineChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-col">
+            <div class="card dash-element right-panel-flex">
+                <div class="ad-panel-header"><h3 class="panel-title"><i class="fa-solid fa-rectangle-ad"></i> Smart Media Engine</h3></div>
+                <div class="ad-mode-controls">
+                    <button class="media-tab active" data-type="mixed"><i class="fa-solid fa-shuffle"></i> Auto Mix</button>
+                    <button class="media-tab" data-type="image"><i class="fa-solid fa-image"></i> Photos Only</button>
+                    <button class="media-tab" data-type="video"><i class="fa-solid fa-film"></i> Videos Only</button>
+                </div>
+                <div class="ad-container ad-neutral" id="dynamic-ad">
+                    <div class="ad-controls-toolbar">
+                        <button id="ad-mute-btn" class="ad-tool-btn" title="Toggle Ad Sound"><i class="fa-solid fa-volume-high"></i></button>
+                        <button id="ad-popout-btn" class="ad-tool-btn" title="Open Second Display"><i class="fa-solid fa-up-right-from-square"></i> Pop-Out</button>
+                        <button id="ad-fullscreen-btn" class="ad-tool-btn" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+                    </div>
+                    <img id="ad-img-1" src="" alt="Ad Media 1" class="ad-layer">
+                    <video id="ad-vid-1" src="" autoplay playsinline class="ad-layer"></video>
+                    <img id="ad-img-2" src="" alt="Ad Media 2" class="ad-layer">
+                    <video id="ad-vid-2" src="" autoplay playsinline class="ad-layer"></video>
+                    <div class="ad-overlay" id="ad-overlay">
+                        <div class="ad-content" id="ad-content">
+                            <div class="ad-tag" id="ad-tag">Engine Ready</div><h2 class="ad-title" id="ad-title">Awaiting Target Audience</h2>
+                        </div>
+                    </div>
+                </div>
+                <hr class="divider">
+                <h3 class="panel-title" style="margin-bottom: 10px;"><i class="fa-solid fa-chart-pie"></i> Audience Demographic Ratio</h3>
+                <div class="chart-container"><canvas id="genderChart"></canvas></div>
+                <hr class="divider">
+                <div class="terminal-header">
+                    <h3 class="panel-title"><i class="fa-solid fa-terminal"></i> System Event Terminal</h3>
+                    <button class="export-btn" id="export-log-btn"><i class="fa-solid fa-download"></i> Export Data</button>
+                </div>
+                <div class="terminal-body" id="terminal-log" style="margin-bottom: 15px;"><p class="log-entry">> Perception Core Standby. Awaiting operator ignition...</p></div>
+                
+                <!-- ADVANCED VOICE COMMAND MODULE -->
+                <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px;">
+                    <div style="font-weight: bold; font-size: 13px; color: var(--neon-blue); margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; display:flex; justify-content: space-between; align-items:center;">
+                        <span style="display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-microphone"></i> LOCAL VOICE COMMAND</span>
+                        <button id="stop-voice-btn" style="background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #ef4444; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 10px; font-weight: bold;" title="Stop Speaking">
+                            <i class="fa-solid fa-stop"></i> STOP AUDIO
+                        </button>
+                    </div>
+                    <button id="start-voice-btn" style="background: #3b82f6; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: bold; width: 100%;">
+                        <i class="fa-solid fa-microphone-lines"></i> Start Listening
+                    </button>
+                    <p id="voice-status" style="color: var(--text-muted); font-size: 11px; margin-top: 8px; margin-bottom: 10px; text-align: center;">Click the button to speak...</p>
+                    
+                    <!-- Suggested Commands List -->
+                    <div style="margin-top: 5px; font-size: 10.5px; color: var(--text-muted); background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); line-height: 1.7;">
+                        <span style="color: #10b981; font-weight: bold; display: block; margin-bottom: 4px;"><i class="fa-solid fa-lightbulb"></i> Suggested Commands:</span>
+                        • "How many people detected"<br>
+                        • "Dark mode" / "Light mode"<br>
+                        • "Increase brightness" / "Decrease brightness"<br>
+                        • "Auto mode" / "Photo mode" / "Video mode"<br>
+                        • "Switch camera" / "Full screen"<br>
+                        • "Stop speaking"
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRIGHTNESS CONTROL WIDGET -->
+            <div class="card dash-element" style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center; padding: 15px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-sun" style="font-size: 14px; color: #10b981;"></i>
+                    <span style="font-size: 13px; font-weight: bold;">Display Brightness</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="range" id="global-brightness-slider" min="0.3" max="1.5" step="0.1" value="1" style="cursor: pointer; width: 120px; accent-color: #10b981;">
+                    <span id="brightness-percentage" style="font-size: 14px; font-weight: bold; font-family: monospace; width: 40px; text-align: right;">100%</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
